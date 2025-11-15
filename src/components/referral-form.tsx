@@ -9,6 +9,7 @@ import {
   validatePhoneNumber,
 } from "@/lib/phone-utils";
 import { createContact } from "@/server/createContact";
+import { useRouter } from "next/navigation";
 
 export function ReferralForm() {
   const [isLoading, setIsLoading] = useState(false);
@@ -16,6 +17,8 @@ export function ReferralForm() {
   const [countryCode, setCountryCode] = useState("1"); // Default to Peru
   const [phoneError, setPhoneError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+
+  const r = useRouter();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -42,10 +45,12 @@ export function ReferralForm() {
     };
 
     try {
-      await createContact(data, "referral_program");
+      const res = await createContact(data, "referral_program");
+      localStorage.setItem("user", JSON.stringify(res.data));
+      r.push(`/${res.data.id}`);
       setMessage("¡Gracias! Tu registro ha sido recibido exitosamente.");
       formRef.current?.reset();
-      setCountryCode("51");
+      setCountryCode("1");
     } catch (error) {
       setMessage(
         "Error al enviar el formulario. Por favor, intenta nuevamente.",
@@ -128,7 +133,7 @@ export function ReferralForm() {
             className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
           >
             {COUNTRY_CODES.map((c) => (
-              <option key={c.code} value={c.code}>
+              <option key={c.country} value={c.code}>
                 {c.flag} {c.label} - {c.country}
               </option>
             ))}

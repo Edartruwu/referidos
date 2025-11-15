@@ -1,7 +1,6 @@
 export const COUNTRY_CODES = [
   // América del Norte
-  { code: "1", country: "Estados Unidos", flag: "🇺🇸", label: "+1" },
-  { code: "1", country: "Canadá", flag: "🇨🇦", label: "+1" },
+  { code: "1", country: "Estados Unidos o canada", flag: "🇺🇸", label: "+1" },
 
   // América Central
   { code: "501", country: "Belice", flag: "🇧🇿", label: "+501" },
@@ -93,7 +92,6 @@ export const COUNTRY_CODES = [
   { code: "994", country: "Azerbaiyán", flag: "🇦🇿", label: "+994" },
   { code: "880", country: "Bangladesh", flag: "🇧🇩", label: "+880" },
   { code: "975", country: "Bután", flag: "🇧🇹", label: "+975" },
-  { code: "886", country: "Taiwán", flag: "🇹🇼", label: "+886" },
   { code: "886", country: "China (Taiwán)", flag: "🇹🇼", label: "+886" },
   { code: "86", country: "China", flag: "🇨🇳", label: "+86" },
   { code: "995", country: "Georgia", flag: "🇬🇪", label: "+995" },
@@ -213,7 +211,6 @@ export const COUNTRY_CODES = [
   { code: "260", country: "Zambia", flag: "🇿🇲", label: "+260" },
   { code: "263", country: "Zimbabue", flag: "🇿🇼", label: "+263" },
   { code: "262", country: "Reunión", flag: "🇷🇪", label: "+262" },
-  { code: "373", country: "Mauricio", flag: "🇲🇺", label: "+230" },
   { code: "230", country: "Mauricio", flag: "🇲🇺", label: "+230" },
   { code: "222", country: "Mauritania", flag: "🇲🇷", label: "+222" },
   { code: "269", country: "Comoras", flag: "🇰🇲", label: "+269" },
